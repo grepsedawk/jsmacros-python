@@ -104,7 +104,8 @@ val prepareNestedJars by tasks.registering {
             "id" to "jsmacros-python",
             "version" to modVersion,
             "name" to "JsMacros Python",
-            "description" to "GraalPy support for JsMacros.",
+            "description" to "GraalPy support for JsMacros 26+.",
+            "icon" to "assets/jsmacros-python/icon.png",
             "environment" to "client",
             "license" to "MIT",
             "contact" to mapOf("sources" to "https://github.com/grepsedawk/jsmacros-python"),
@@ -161,7 +162,9 @@ val verifyArtifact by tasks.registering {
             val metadata = JsonSlurper().parseText(read("fabric.mod.json")) as Map<*, *>
             check(metadata["id"] == "jsmacros-python")
             check(metadata["version"] == modVersion)
+            check(metadata["icon"] == "assets/jsmacros-python/icon.png")
             check("entrypoints" !in metadata)
+            check(jar.getEntry("assets/jsmacros-python/icon.png") != null) { "Missing mod icon" }
             val depends = metadata["depends"] as Map<*, *>
             check(depends["org_graalvm_truffle_truffle_api"] == graalVersion)
             check(depends["java"] == ">=25")

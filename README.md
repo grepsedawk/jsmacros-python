@@ -1,6 +1,10 @@
+<p align="center">
+  <img src="src/main/resources/assets/jsmacros-python/icon.png" alt="JsMacros Python" width="128">
+</p>
+
 # JsMacros Python
 
-Adds Python to JsMacros through GraalPy 24.0.1. Put the companion jar alongside JsMacros 2.5.x in your Fabric client's `mods` folder, then run a `.py` script from JsMacros.
+Adds Python to JsMacros 26+ (2.5.x) through GraalPy 24.0.1. Put the companion jar alongside JsMacros 2.5.x in your Fabric client's `mods` folder, then run a `.py` script from JsMacros.
 
 Requires Java 25 or newer and Fabric Loader 0.19.3 or newer. JsMacros dev builds starting with 2.5.0 are accepted. This companion must use the same Graal version as JsMacros.
 
@@ -18,7 +22,7 @@ The jar is written to `build/libs/jsmacros-python-1.0.0.jar`. Checks open the pa
 
 ## Python autocomplete
 
-Download **jsmacros-python-stubs** from a successful [Build workflow run](https://github.com/grepsedawk/jsmacros-python/actions/workflows/build.yml). Unzip it beside your scripts. Add `from typing import TYPE_CHECKING` and keep autocomplete imports inside `if TYPE_CHECKING:` so your editor can read them without running them in Minecraft. See [autocomplete/README.md](autocomplete/README.md) for editor setup and the source-checkout build command. Stub generation is separate from the companion jar build and does not publish to PyPI.
+Download **jsmacros-python-stubs** from a successful [Build workflow run](https://github.com/grepsedawk/jsmacros-python/actions/workflows/build.yml). Unzip it beside your scripts. Add `from typing import TYPE_CHECKING` and keep autocomplete imports inside `if TYPE_CHECKING:` so your editor can read them without running them in Minecraft. See [autocomplete/README.md](https://github.com/grepsedawk/jsmacros-python/blob/main/autocomplete/README.md) for editor setup and the source-checkout build command. Stub generation is separate from the companion jar build and does not publish to PyPI.
 
 ## Licenses
 
