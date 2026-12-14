@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: MIT
+name: Create JsMacros Python draft
+on:
+  push:
+    branches: [create-modrinth-draft]
+    paths: [.github/workflows/create-modrinth-draft.yml]
+permissions: {}
+concurrency: python-modrinth-sync
+jobs:
+  create:
+    if: github.repository == 'grepsedawk/jsmacros-python'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Verify the release and listing files
+        run: |
+          set -euo pipefail
+          base=https://raw.githubusercontent.com/grepsedawk/jsmacros-python/86d97e80cd4362bb1dbb286b2722d221733125c9
+          curl -fsS "$base/README.md" -o README.md
+          curl -fsS "$base/src/main/resources/assets/jsmacros-python/icon.png" -o icon.png
+          curl -fsSL --proto-redir '=https' https://github.com/grepsedawk/jsmacros-python/releases/download/v1.0.0/jsmacros-python-1.0.0.jar -o jsmacros-python-1.0.0.jar
+          sha256sum -c <<'SUMS'
+          ef0483c5d4e660b63518feebbd604bb8da6670395bb5aa912725d8dbd200e3ad  README.md
+          4f9e2773478721014fec99df7674f71023eb8569f7f8a7ec870d33be23935379  icon.png
+          b8a18d47b08f8daeb96aec8d43627a685596aa3c95c72ebed9f7f13ee634fec8  jsmacros-python-1.0.0.jar
+          SUMS
+          jq -en --rawfile raw README.md '
+            ($raw | gsub("\r\n"; "\n") | sub("^<p align=\"center\">[\\s\\S]*?</p>\\n+"; "")) as $body |
+            ($body | split("\n\n")) as $parts |
+            select($parts[0] == "# JsMacros Python") |
+            {title:"JsMacros Python", slug:"jsmacros-python", project_type:"mod", is_draft:true,
+             description:($parts[1] | gsub("`"; "") | gsub("\\s+"; " ")), body:$body,
+             source_url:"https://github.com/grepsedawk/jsmacros-python",
+             issues_url:"https://github.com/grepsedawk/jsmacros-python/issues",
+             wiki_url:"https://grepsedawk.github.io/JSMacros/languages/python/",
+             license_id:"MIT", categories:["utility"], client_side:"required", server_side:"unsupported",
+             initial_versions:[{name:"JsMacros Python 1.0.0",version_number:"1.0.0+fabric",version_type:"release",
+             changelog:"Requires JsMacros 26+ 2.5.x and Java 25. Put both jars in mods. [Python autocomplete](https://github.com/grepsedawk/jsmacros-python/releases/tag/v1.0.0)",
+             featured:true, loaders:["fabric"], game_versions:["26.1","26.1.1","26.1.2","26.2","26.3","26.4"],
+             dependencies:[{project_id:"XcnNwheM",dependency_type:"required"}],file_parts:["jar"],primary_file:"jar"}]}' > data.json
+      - name: Create the draft and verify the uploaded version
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          set -euo pipefail
+          : "${MODRINTH_TOKEN:?Missing Modrinth token}"
+          request=(curl --silent --show-error --max-time 480 --user-agent 'JsMacros Python/1.0.0 (https://github.com/grepsedawk/jsmacros-python)' --header "Authorization: $MODRINTH_TOKEN")
+          api=https://api.modrinth.com/v2
+          status=$("${request[@]}" -o project.json -w '%{http_code}' "$api/project/jsmacros-python")
+          if [[ $status == 404 ]]; then
+            status=$("${request[@]}" -o project.json -w '%{http_code}' --form 'data=<data.json;type=application/json' --form 'icon=@icon.png;type=image/png' --form 'jar=@jsmacros-python-1.0.0.jar;type=application/java-archive' "$api/project")
+          fi
+          if [[ $status != 200 && $status != 201 ]]; then
+            echo "Modrinth HTTP $status"
+            jq '{error,description}' project.json
+            exit 1
+          fi
+          id=$(jq -er 'select(.slug == "jsmacros-python" and .status == "draft") | .id | select(test("^[a-zA-Z0-9]+$"))' project.json)
+          echo "Draft project: $id"
+          "${request[@]}" --fail "$api/project/$id/version" -o versions.json
+          hash=$(sha512sum jsmacros-python-1.0.0.jar | cut -d ' ' -f1)
+          jq -e --arg hash "$hash" 'map(select(.version_number=="1.0.0+fabric" and any(.files[]; .hashes.sha512==$hash) and any(.dependencies[]; .project_id=="XcnNwheM" and .dependency_type=="required"))) | select(length==1) | .[0] | {id,version_number,loaders,game_versions}' versions.json
