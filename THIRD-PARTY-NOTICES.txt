@@ -70,3 +70,8 @@ does not replace any applicable source redistribution obligations. Review
 those obligations before publishing binary releases. Upstream source links
 identify the exact release, and Oracle's original source offer is preserved
 in the upstream license texts. This project makes no separate source offer.
+
+Mod icon (src/main/resources/assets/jsmacros-python/icon.png)
+  Incorporates the Python two-snake logo mark (trademark of the Python Software
+  Foundation; see https://www.python.org/psf/trademarks/) alongside the JsMacros
+  monogram.
