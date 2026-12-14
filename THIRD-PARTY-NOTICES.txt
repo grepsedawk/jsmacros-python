@@ -1,0 +1,64 @@
+JsMacros Python third-party notices
+
+The project build scripts and tests are MIT licensed. The companion binary
+also contains unmodified upstream jar entries, with fabric.mod.json added to
+each nested jar. Upstream license and signature entries are retained.
+No Oracle enterprise artifacts are included.
+
+GraalVM artifacts are version 24.0.1, resolved from Maven Central using:
+  org.graalvm.polyglot:python-community:24.0.1
+  org.graalvm.polyglot:llvm-native-community:24.0.1
+The shared JsMacros Graal SDK, Truffle runtime, regex, and JS community graph
+is excluded. META-INF/bundled-dependencies.txt records every bundled GAV,
+Fabric ID, and nested path.
+
+GraalPy
+  Copyright Oracle and/or its affiliates and respective upstream contributors.
+  UPL-1.0, with Python Software Foundation, MIT, and other third-party terms.
+  licenses/UPL-1.0.txt
+  licenses/graalpython-THIRD_PARTY_LICENSE.txt
+  https://github.com/oracle/graalpython/tree/graal-24.0.1
+
+Sulong / LLVM
+  Copyright Oracle and/or its affiliates and respective upstream contributors.
+  BSD-3-Clause and the third-party terms reproduced in:
+  licenses/sulong-LICENSE
+  licenses/sulong-THIRD_PARTY_LICENSE.txt
+  https://github.com/oracle/graal/tree/graal-24.0.1/sulong
+
+Truffle NFI and GraalVM shadowed dependencies
+  Copyright Oracle and/or its affiliates and respective upstream contributors.
+  UPL-1.0 and component-specific third-party terms. LLVM and GraalPy notices
+  include their ANTLR, XZ, native library, and standard library notices.
+  licenses/truffle-LICENSE.md
+  https://github.com/oracle/graal/tree/graal-24.0.1
+
+GraalVM profiler-tool 24.0.1
+  Copyright Oracle and/or its affiliates and respective upstream contributors.
+  GPL-2.0 with the Classpath Exception.
+  licenses/GPL-2.0-with-classpath-exception.txt
+  Exact upstream Maven source jar is included, without loading it, at:
+  META-INF/sources/profiler-tool-24.0.1-sources.jar
+  Upstream source and build instructions:
+  https://github.com/oracle/graal/tree/graal-24.0.1/tools
+
+Bouncy Castle bcprov-jdk18on, bcpkix-jdk18on, bcutil-jdk18on 1.76
+  Copyright (c) 2000-2023 The Legion of the Bouncy Castle Inc.
+  MIT license. Each original jar retains its license class and upstream
+  signature files. licenses/bouncycastle-LICENSE.html reproduces the exact
+  release's permission notice.
+  https://github.com/bcgit/bc-java/tree/r1rv76
+
+Gradle wrapper 8.14.4
+  Apache-2.0. licenses/gradle-LICENSE
+  Wrapper scripts retain their original copyright notices.
+  https://github.com/gradle/gradle/tree/v8.14.4
+
+The full GraalVM Community GPLv2 with Classpath Exception text is retained in
+licenses/GPL-2.0-with-classpath-exception.txt for the bundled profiler. The
+base GraalVM runtime is supplied by JsMacros, not bundled again by this project.
+GraalPy and LLVM include native third-party components; retaining notices
+does not replace any applicable source redistribution obligations. Review
+those obligations before publishing binary releases. Upstream source links
+identify the exact release, and Oracle's original source offer is preserved
+in the upstream license texts. This project makes no separate source offer.
