@@ -16,8 +16,12 @@ Use JDK 21:
 
 The jar is written to `build/libs/jsmacros-python-1.0.0.jar`. Checks open the packaged nested jars in an isolated classloader, discover Python and LLVM alongside JavaScript, and execute Python and JavaScript. They don't launch Minecraft.
 
+## Python autocomplete
+
+Download **jsmacros-python-stubs** from a successful [Build workflow run](https://github.com/grepsedawk/jsmacros-python/actions/workflows/build.yml). Unzip it beside your scripts. Add `from typing import TYPE_CHECKING` and keep autocomplete imports inside `if TYPE_CHECKING:` so your editor can read them without running them in Minecraft. See [autocomplete/README.md](autocomplete/README.md) for editor setup and the source-checkout build command. Stub generation is separate from the companion jar build and does not publish to PyPI.
+
 ## Licenses
 
-This project's code is MIT. Bundled GraalVM Community components have their own licenses, including UPL and GPLv2 with the Classpath Exception. See `THIRD-PARTY-NOTICES.txt` and `licenses/`. The jar's `META-INF/bundled-dependencies.txt` lists the exact bundled artifacts and Fabric IDs.
+This project's new code is MIT. The Python autocomplete doclet copied from JsMacros remains MPL-2.0; see `licenses/MPL-2.0.txt`. Bundled GraalVM Community components have their own licenses, including UPL and GPLv2 with the Classpath Exception. See `THIRD-PARTY-NOTICES.txt` and `licenses/`. The jar's `META-INF/bundled-dependencies.txt` lists the exact bundled artifacts and Fabric IDs.
 
 The exact upstream profiler source jar is included under `META-INF/sources/`, outside the runtime classpath. Public binary distribution still needs to satisfy the GPL components' corresponding-source requirements, including any required build material. Do not assume the MIT license covers the bundled runtime.

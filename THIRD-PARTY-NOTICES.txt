@@ -49,6 +49,14 @@ Bouncy Castle bcprov-jdk18on, bcpkix-jdk18on, bcutil-jdk18on 1.76
   release's permission notice.
   https://github.com/bcgit/bc-java/tree/r1rv76
 
+JsMacros Python autocomplete doclet
+  Copied from grepsedawk/JsMacros buildSrc at commit
+  0cac34c72dcdcd35f94991d4576311920ed30e09, with local modifications.
+  MPL-2.0. licenses/MPL-2.0.txt
+  autocomplete/src/main/java/xyz/wagyourtail/doclet/pydoclet/
+  The doclet is used only for stub generation, not included in the mod jar.
+  https://github.com/grepsedawk/JsMacros/tree/0cac34c72dcdcd35f94991d4576311920ed30e09/buildSrc/src/main/java/xyz/wagyourtail/doclet/pydoclet
+
 Gradle wrapper 8.14.4
   Apache-2.0. licenses/gradle-LICENSE
   Wrapper scripts retain their original copyright notices.

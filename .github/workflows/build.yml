@@ -21,3 +21,34 @@ jobs:
           name: jsmacros-python
           path: build/libs/*.jar
           if-no-files-found: error
+  stubs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: grepsedawk/JsMacros
+          ref: 0cac34c72dcdcd35f94991d4576311920ed30e09
+          path: jsmacros-source
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            25
+            21
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Generate and validate autocomplete
+        run: ./jsmacros-source/gradlew -p jsmacros-source --init-script "$PWD/autocomplete/python-stubs.init.gradle.kts" validatePythonStubs --no-daemon
+      - name: Check reproducibility
+        run: |
+          cp -R build/python-stubs build/python-stubs-first
+          ./jsmacros-source/gradlew -p jsmacros-source --init-script "$PWD/autocomplete/python-stubs.init.gradle.kts" validatePythonStubs --rerun-tasks --no-daemon
+          diff -r build/python-stubs-first build/python-stubs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jsmacros-python-stubs
+          path: build/python-stubs/
+          if-no-files-found: error
