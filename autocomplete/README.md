@@ -1,6 +1,6 @@
 # JsMacrosAC
 
-Autocomplete files for [JsMacros](https://grepsedawk.github.io/JSMacros/). Your editor can read these files to suggest methods and show their Java documentation. They don't run JsMacros, and importing them at runtime can break your scripts.
+Autocomplete files for [JsMacros](https://jsmacros.com/). Your editor can read these files to suggest methods and show their Java documentation. They don't run JsMacros, and importing them at runtime can break your scripts.
 
 ## Download
 
