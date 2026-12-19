@@ -20,7 +20,7 @@ Use JDK 21:
 ./gradlew clean build
 ```
 
-The jar is written to `build/libs/jsmacros-python-1.0.0.jar`. Checks open the packaged nested jars in an isolated classloader, discover Python and LLVM alongside JavaScript, and execute Python and JavaScript. They don't launch Minecraft.
+The jar is written to `build/libs/jsmacros-python-1.0.1.jar`. Checks open the packaged nested jars in an isolated classloader, discover Python and LLVM alongside JavaScript, and execute Python and JavaScript. They don't launch Minecraft.
 
 ## Python autocomplete
 

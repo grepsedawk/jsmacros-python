@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "io.github.grepsedawk"
-version = "1.0.0"
+version = "1.0.1"
 val modVersion = version.toString()
 
 repositories {
