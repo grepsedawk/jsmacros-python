@@ -108,7 +108,11 @@ val prepareNestedJars by tasks.registering {
             "icon" to "assets/jsmacros-python/icon.png",
             "environment" to "client",
             "license" to "MIT",
-            "contact" to mapOf("sources" to "https://github.com/grepsedawk/jsmacros-python"),
+            "contact" to mapOf(
+                "homepage" to "https://jsmacros.com/languages/python/",
+                "sources" to "https://github.com/grepsedawk/jsmacros-python",
+                "issues" to "https://github.com/grepsedawk/jsmacros-python/issues",
+            ),
             "depends" to mapOf(
                 "fabricloader" to ">=0.19.3",
                 "java" to ">=25",

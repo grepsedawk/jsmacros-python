@@ -6,7 +6,7 @@
 
 Adds Python to JsMacros 26+ (2.5.x) through GraalPy 24.0.1. Put the companion jar alongside JsMacros 2.5.x in your Fabric client's `mods` folder, then run a `.py` script from JsMacros.
 
-**[Python docs](https://jsmacros.com/languages/python/)** · [Examples](https://jsmacros.com/guides/examples/) · [API reference](https://jsmacros.com/api/)
+**[jsmacros.com](https://jsmacros.com/)** · **[Python docs](https://jsmacros.com/languages/python/)** · [Examples](https://jsmacros.com/guides/examples/) · [API reference](https://jsmacros.com/api/)
 
 Requires Java 25 or newer and Fabric Loader 0.19.3 or newer. JsMacros dev builds starting with 2.5.0 are accepted. This companion must use the same Graal version as JsMacros.
 
